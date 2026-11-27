@@ -113,6 +113,29 @@ body {
     border-color: var(--theme-color);
 }
 
+/* 独立博客入口按钮（与博客园镜像区分） */
+.wf-hero__blog {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 16px;
+    border: 1px solid var(--theme-color);
+    border-radius: 999px;
+    background: var(--theme-color);
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity .2s ease, transform .2s ease;
+}
+.wf-hero__blog:hover {
+    opacity: .88;
+    transform: translateY(-1px);
+    color: #fff;
+    text-decoration: none;
+}
+.wf-hero__blog-label { font-size: 11px; opacity: .85; }
+.wf-hero__blog-url { font-size: 13px; font-weight: 700; }
+
 /* 窄屏适配 */
 @media only screen and (max-width: 990px) {
     .wf-hero,

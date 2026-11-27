@@ -7,7 +7,7 @@ title: "博客园 Silence 主题美化（当前配置）"
 下面四段代码分别对应博客园后台「设置 → 页面定制 CSS 代码 / 博客侧边栏公告 / 页首 HTML 代码 / 页脚 HTML 代码」四个输入框，整段复制粘贴即可。代码较长，已折叠，点标题展开/收起。
 
 <details>
-<summary>① 页面定制 CSS 代码（index.css，41296 字符）— 点击展开</summary>
+<summary>① 页面定制 CSS 代码（index.css，41893 字符）— 点击展开</summary>
 
 勾选「禁用模板默认 CSS」，把下面整段粘贴到「页面定制 CSS 代码」。
 
@@ -126,6 +126,29 @@ body {
     background: var(--theme-color);
     border-color: var(--theme-color);
 }
+
+/* 独立博客入口按钮（与博客园镜像区分） */
+.wf-hero__blog {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 16px;
+    border: 1px solid var(--theme-color);
+    border-radius: 999px;
+    background: var(--theme-color);
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity .2s ease, transform .2s ease;
+}
+.wf-hero__blog:hover {
+    opacity: .88;
+    transform: translateY(-1px);
+    color: #fff;
+    text-decoration: none;
+}
+.wf-hero__blog-label { font-size: 11px; opacity: .85; }
+.wf-hero__blog-url { font-size: 13px; font-weight: 700; }
 
 /* 窄屏适配 */
 @media only screen and (max-width: 990px) {
@@ -698,7 +721,7 @@ body {
 </details>
 
 <details>
-<summary>③ 页首 HTML 代码（header.html，2111 字符）— 点击展开</summary>
+<summary>③ 页首 HTML 代码（header.html，2390 字符）— 点击展开</summary>
 
 把下面整段粘贴到「页首 HTML 代码」。
 
@@ -726,6 +749,11 @@ body {
             <h1 class="wf-hero__title">在代码里，慢慢沉淀</h1>
             <p class="wf-hero__desc">容器技术 · Java · 算法 · 前端 · 开发工具 —— 记录学习路上的每一步</p>
         </div>
+        <!-- 我的独立博客入口（与博客园镜像区分） -->
+        <a class="wf-hero__blog" href="https://halcyon666.top/" target="_blank" rel="noopener">
+            <span class="wf-hero__blog-label">我的独立博客</span>
+            <span class="wf-hero__blog-url">halcyon666.top &nearr;</span>
+        </a>
         <!-- 横幅里的分类胶囊已移除：分类入口统一由顶栏「随笔分类」下拉提供，
              避免同一批分类在页面上出现两套入口（手机端尤其拥挤）。 -->
     </div>
@@ -774,4 +802,5 @@ body {
 - 横幅里原先的分类胶囊已删除，分类入口只保留顶栏下拉，避免重复。
 - 卡片阴影使用自己定义的 `--wf-shadow`，不引用 Silence 基座不存在的变量。
 - 「查看更多项目」指向 <https://github.com/halcyon666>；项目卡仍指向仓库真实归属 <https://github.com/halcyon6669/dsh-db-mcp>。
+- 横幅加了「我的独立博客」入口，指向 <https://halcyon666.top/>（本博客园站为镜像）。
 
