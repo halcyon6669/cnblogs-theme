@@ -1,0 +1,47 @@
+<!-- ============================================================
+     whalefall541 · 页首 HTML（清爽简约）— 完整版
+     粘贴位置：博客后台「设置」→「页首 HTML 代码」（整段全选复制粘贴一次即可）
+     包含：① Silence 官方 Loading  ② 个人横幅  ③ GitHub 项目卡片
+     说明：.light-loading / .wf-hero / .modern-projects 样式均已在 index.css 定义。
+     ============================================================ -->
+
+<!-- ① Silence 官方 Loading（JS 加载完成后自动隐藏） -->
+<div class="light-loading">
+    <div class="box">
+        <h2>Loading</h2>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+</div>
+
+<!-- ② 自定义简洁横幅 -->
+<div class="wf-hero" role="banner">
+    <div class="wf-hero__inner">
+        <div class="wf-hero__main">
+            <span class="wf-hero__eyebrow">WHALEFALL541 · DEV NOTES</span>
+            <h1 class="wf-hero__title">在代码里，慢慢沉淀</h1>
+            <p class="wf-hero__desc">容器技术 · Java · 算法 · 前端 · 开发工具 —— 记录学习路上的每一步</p>
+        </div>
+        <!-- 横幅里的分类胶囊已移除：分类入口统一由顶栏「随笔分类」下拉提供，
+             避免同一批分类在页面上出现两套入口（手机端尤其拥挤）。 -->
+    </div>
+</div>
+
+<!-- ③ GitHub 项目卡片（真实仓库 halcyon6669/dsh-db-mcp） -->
+<div class="modern-projects">
+    <h4>GITHUB PROJECTS</h4>
+    <a class="modern-project-card" href="https://github.com/halcyon6669/dsh-db-mcp" target="_blank" rel="noopener">
+        <div class="project-card-header">
+            <span class="project-icon">&#xf09b;</span>
+            <span class="project-type">DSH PLUGIN</span>
+        </div>
+        <span class="project-name">halcyon6669 / dsh-db-mcp</span>
+        <p class="project-desc">把数据库交给 AI 的 DSH 插件：从 DBeaver 一键导入连接，勾选后即可用 MCP 工具直接查询；无需手填连接串、无需改 DSH 配置、无需装 Python。</p>
+        <div class="project-tags">
+            <span>DSH</span><span>MCP</span><span>数据库</span><span>DBeaver</span><span>Python</span>
+        </div>
+        <div class="project-link"><span>View on GitHub</span><span>&rarr;</span></div>
+    </a>
+    <!-- 账号级链接用 halcyon666；上面那张项目卡必须指向仓库真实归属 halcyon6669/dsh-db-mcp，
+         因为 halcyon666 名下没有这个仓库（改了会 404）。 -->
+    <a class="github-more" href="https://github.com/halcyon666" target="_blank" rel="noopener">查看更多项目 &rarr;</a>
+</div>

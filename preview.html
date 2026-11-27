@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>主题预览 · whalefall541</title>
+<link rel="stylesheet" href="index.css">
+<style>
+  :root{
+    --theme-color:#42b983;
+    --blog-bg-color:#fdfdfd;
+    --panel-bg-color:#ffffff;
+    --border-color:#eaeaea;
+    --text-color:#2f3439;
+    --pane-box-shadow:0 2px 14px rgba(0,0,0,.05);
+    --loading-bg-color:#ffffff;
+    --code-bg-color:#f6f8fa;
+    --code-color:#2f3439;
+    --catalog-bg-color:#ffffff;
+    --toolbar-box-shadow:0 2px 12px rgba(0,0,0,.08);
+  }
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--blog-bg-color);color:var(--text-color)}
+  .light-loading{display:none}
+  .mock-main{max-width:1200px;margin:0 auto;padding:0 0 40px}
+  .mock-post{margin:18px 0}
+</style>
+</head>
+<body>
+<!-- 页首内容 -->
+<div class="wf-hero" role="banner">
+  <div class="wf-hero__inner">
+    <div class="wf-hero__main">
+      <span class="wf-hero__eyebrow">WHALEFALL541 · DEV NOTES</span>
+      <h1 class="wf-hero__title">在代码里，慢慢沉淀</h1>
+      <p class="wf-hero__desc">容器技术 · Java · 算法 · 前端 · 开发工具 —— 记录学习路上的每一步</p>
+    </div>
+    <nav class="wf-hero__nav" aria-label="快捷入口">
+      <a class="wf-hero__nav-item" href="#">首页</a>
+      <a class="wf-hero__nav-item" href="#">容器</a>
+      <a class="wf-hero__nav-item" href="#">Java</a>
+      <a class="wf-hero__nav-item" href="#">算法</a>
+      <a class="wf-hero__nav-item" href="#">前端</a>
+      <a class="wf-hero__nav-item" href="#">归档</a>
+    </nav>
+  </div>
+</div>
+
+<div class="mock-main">
+  <div class="day mock-post">
+    <div class="dayTitle"><a href="#">2026年11月20日</a></div>
+    <div class="postTitle"><a class="postTitle2" href="#">Docker 容器网络踩坑记录与排障思路</a></div>
+    <div class="postCon"><div class="c_b_p_desc">摘要：本文记录了一次容器跨主机通信异常的排查过程，从 bridge 网络模型到 iptables 规则逐层分析…… <a href="#">阅读全文</a></div></div>
+  </div>
+  <div class="day mock-post">
+    <div class="dayTitle"><a href="#">2026年11月12日</a></div>
+    <div class="postTitle"><a class="postTitle2" href="#">Java 并发编程：从 synchronized 到 AQS</a></div>
+    <div class="postCon"><div class="c_b_p_desc">摘要：沿着 JDK 源码的脉络，梳理锁的演进路径，并给出几种典型场景下的选型建议…… <a href="#">阅读全文</a></div></div>
+  </div>
+  <div class="modern-projects">
+    <h4>GITHUB PROJECTS</h4>
+    <a class="modern-project-card" href="https://github.com/halcyon6669/dsh-db-mcp" target="_blank" rel="noopener">
+      <div class="project-card-header"><span class="project-icon">&#xf09b;</span><span class="project-type">DSH PLUGIN</span></div>
+      <span class="project-name">halcyon6669 / dsh-db-mcp</span>
+      <p class="project-desc">把数据库交给 AI 的 DSH 插件：从 DBeaver 一键导入连接，勾选后即可用 MCP 工具直接查询；无需手填连接串、无需改 DSH 配置、无需装 Python。</p>
+      <div class="project-tags"><span>DSH</span><span>MCP</span><span>数据库</span><span>DBeaver</span><span>Python</span></div>
+      <div class="project-link"><span>View on GitHub</span><span>&rarr;</span></div>
+    </a>
+    <a class="github-more" href="https://github.com/halcyon6669" target="_blank" rel="noopener">查看更多项目 &rarr;</a>
+  </div>
+</div>
+</body>
+</html>

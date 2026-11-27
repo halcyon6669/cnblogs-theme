@@ -1,0 +1,361 @@
+﻿/* ==========================================================================
+   whalefall541 · 自定义主题（清爽简约）
+   基于 Silence 主题，以下为覆盖与增量样式。
+   适配 Silence 提供的 CSS 变量：--theme-color / --blog-bg-color /
+   --panel-bg-color / --border-color / --text-color / --pane-box-shadow /
+   --code-bg-color / --code-color / --catalog-bg-color / --loading-bg-color。
+   ========================================================================== */
+
+/* ---------- 全局：更轻盈的留白与字体 ---------- */
+body {
+    letter-spacing: .01em;
+}
+
+#main {
+    padding-top: 24px !important;
+}
+
+/* ---------- 页首横幅 ---------- */
+.wf-hero {
+    position: relative;
+    box-sizing: border-box;
+    width: 960px;
+    max-width: calc(100% - 30px);
+    margin: 20px auto 0;
+    padding: 26px 30px;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--panel-bg-color);
+    box-shadow: var(--pane-box-shadow);
+    overflow: hidden;
+}
+
+.wf-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--theme-color);
+}
+
+.wf-hero__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 28px;
+}
+
+.wf-hero__eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--theme-color);
+    opacity: .85;
+    margin-bottom: 8px;
+}
+
+.wf-hero__title {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text-color);
+}
+
+.wf-hero__desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-color);
+    opacity: .72;
+}
+
+.wf-hero__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.wf-hero__nav-item {
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--theme-color);
+    text-decoration: none;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--blog-bg-color);
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.wf-hero__nav-item:hover {
+    color: #fff;
+    background: var(--theme-color);
+    border-color: var(--theme-color);
+}
+
+/* 窄屏适配 */
+@media only screen and (max-width: 990px) {
+    /* 该宽度下 #header 变为固定顶栏，需为其让出空间 */
+    .wf-hero {
+        margin-top: 76px;
+    }
+}
+
+@media only screen and (max-width: 767px) {
+    .wf-hero {
+        width: auto;
+        margin: 76px 15px 0;
+        padding: 20px 18px;
+        border-radius: 10px;
+    }
+    .wf-hero__title { font-size: 21px; }
+    .wf-hero__nav { width: 100%; }
+}
+
+/* ---------- 首页文章卡片化 ---------- */
+#main .forFlow .day {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--panel-bg-color);
+    box-shadow: var(--pane-box-shadow);
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#main .forFlow .day:hover {
+    transform: translateY(-2px);
+}
+
+#main .forFlow .dayTitle {
+    margin-bottom: 6px;
+}
+
+#main .forFlow .postTitle {
+    margin-bottom: 10px;
+}
+
+#main .forFlow .postTitle2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+#main .forFlow .c_b_p_desc {
+    opacity: .85;
+}
+
+@media only screen and (max-width: 767px) {
+    #main .forFlow .day { padding: 16px; }
+}
+
+/* ---------- 代码复制按钮 ---------- */
+.cnblogs-markdown pre {
+    position: relative;
+}
+
+.cnblogs-markdown pre > span {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 0 10px;
+    font-size: 12px;
+    border-radius: 0 4px 0 4px;
+    background: var(--theme-color);
+    color: #fff;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+
+.cnblogs-markdown pre:hover > span {
+    opacity: 1;
+}
+
+.cnblogs-markdown pre > .copyed {
+    filter: brightness(1.15);
+}
+
+/* ---------- 滚动条 ---------- */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--blog-bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+    border: 2px solid var(--blog-bg-color);
+    border-radius: 6px;
+    background: var(--theme-color);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    filter: brightness(1.1);
+}
+
+::-webkit-scrollbar-corner {
+    background: var(--blog-bg-color);
+}
+
+/* ---------- 站点顶栏 ---------- */
+/* 关键：页首 HTML 注入在 body 最前面，站点自带的 #header 会排在它后面，
+   导致标题栏被挤到横幅与项目卡片下方。这里在桌面端把 #header 提升为
+   固定顶栏，并用 body 的 padding-top 让出高度，视觉顺序即恢复为：
+   顶栏 → 横幅 → 项目卡片 → 文章列表。 */
+@media only screen and (min-width: 991px) {
+    body {
+        padding-top: 57px;
+    }
+
+    #header {
+        position: fixed;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 960px;
+        height: 57px;
+        margin: 0;
+        border-top: 0;
+        border-bottom: 1px solid var(--border-color);
+        background: var(--blog-bg-color);
+        z-index: 1000;
+    }
+
+    #header #blogTitle h1 {
+        margin-top: 14px;
+        font-size: 22px;
+    }
+
+    #header #navList > li {
+        line-height: 57px;
+    }
+}
+
+/* ---------- GitHub 项目卡片 ---------- */
+.modern-projects {
+    box-sizing: border-box;
+    width: 960px;
+    max-width: calc(100% - 30px);
+    margin: 16px auto 0;
+    padding: 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--panel-bg-color);
+    box-shadow: var(--pane-box-shadow);
+}
+
+.modern-projects h4 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--theme-color);
+    margin: 0 0 16px;
+}
+
+.modern-project-card {
+    display: block;
+    padding: 14px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    background: var(--blog-bg-color);
+    text-decoration: none;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.modern-project-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--theme-color);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .07);
+    color: var(--text-color);
+}
+
+.project-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.project-icon {
+    font-family: FontAwesome, sans-serif;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--theme-color);
+}
+
+.project-type {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--theme-color);
+    opacity: .85;
+}
+
+.project-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 7px;
+}
+
+.project-desc {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--text-color);
+    opacity: .8;
+    margin: 0 0 12px !important;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.project-tags span {
+    padding: 3px 7px;
+    font-size: 10px;
+    border-radius: 4px;
+    color: var(--theme-color);
+    background: var(--panel-bg-color);
+    border: 1px solid var(--border-color);
+}
+
+.project-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color);
+    font-size: 11px;
+    color: var(--theme-color);
+}
+
+.github-more {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding: 10px;
+    font-size: 12px;
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.github-more:hover {
+    border-color: var(--theme-color);
+    color: var(--theme-color);
+}
+
+/* ---------- 回到顶部 ---------- */
+#gotop, .esa-toolbar {
+    border-radius: 10px !important;
+}
