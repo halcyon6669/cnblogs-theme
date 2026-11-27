@@ -1,6 +1,6 @@
 # cnblogs-theme
 
-博客园 [whalefall541](https://www.cnblogs.com/whalefall541/) 当前在用的 **Silence** 主题配置。
+我的博客 [halcyon666.top](https://halcyon666.top/)（博客园镜像：[whalefall541](https://www.cnblogs.com/whalefall541/)）当前在用的 **Silence** 主题配置。
 
 四个文件一一对应博客园后台「设置」里的四个输入框：
 
