@@ -828,4 +828,6 @@ body {
 - 卡片阴影使用自己定义的 `--wf-shadow`，不引用 Silence 基座不存在的变量。
 - 「查看更多项目」指向 <https://github.com/halcyon666>；项目卡仍指向仓库真实归属 <https://github.com/halcyon6669/dsh-db-mcp>。
 - 横幅加了「我的独立博客」入口，指向 <https://halcyon666.top/>（本博客园站为镜像）。
+- 修复 PC 端日历被正文浮层遮挡：Silence 的 JS 会给 `#sideBar` 写内联 `display:block`，而基座里 `#mainContent` 是 `float:right` 的浮层会把侧栏日历盖住，导致月份切换和日期链接点不动；用 `@media (min-width:991px){#sideBar{position:relative;z-index:1}}` 把侧栏提升到浮层之上，不影响正文。
+- 日历里不属于当月的日期用 `opacity:.38` 置灰，和本月日期区分开；用 opacity 而非写死灰色，能同时适配浅色/深色模式。
 
