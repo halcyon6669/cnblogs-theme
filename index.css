@@ -573,3 +573,20 @@ body {
         line-height: 40px;
     }
 }
+
+/* PC 端日历被正文浮层遮挡：
+   基座里 #mainContent 是 float:right + margin-left:-25em + width:100%，
+   它的浮层盒子横跨整个 #main（含左侧 230px 侧栏区域），按 CSS 绘制顺序
+   浮层会盖在无定位的 #sideBar 之上，吃掉日历绝大部分区域的指针事件
+   （实测日历区 380 个采样点里 286 个命中 #mainContent，只有 94 个命中日历），
+   导致月份切换 < >、有文章的日期链接都点不动。
+   Silence 的 JS 又给 #sideBar 写了内联 display:block，不能用普通规则覆盖。
+   这里只把侧栏提升为定位元素并给正 z-index，让它绘制在浮层之上；
+   正文 .forFlow 实际从 x415 起、侧栏止于 x401，两者内容并不重叠，
+   所以不会压住文章文字。限定 min-width:991px，移动端侧栏本就 display:none。 */
+@media only screen and (min-width: 991px) {
+    #sideBar {
+        position: relative;
+        z-index: 1;
+    }
+}

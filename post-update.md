@@ -7,7 +7,7 @@ title: "博客园 Silence 主题美化（当前配置）"
 下面四段代码分别对应博客园后台「设置 → 页面定制 CSS 代码 / 博客侧边栏公告 / 页首 HTML 代码 / 页脚 HTML 代码」四个输入框，整段复制粘贴即可。代码较长，已折叠，点标题展开/收起。
 
 <details>
-<summary>① 页面定制 CSS 代码（index.css，41893 字符）— 点击展开</summary>
+<summary>① 页面定制 CSS 代码（index.css，42467 字符）— 点击展开</summary>
 
 勾选「禁用模板默认 CSS」，把下面整段粘贴到「页面定制 CSS 代码」。
 
@@ -585,6 +585,23 @@ body {
         padding: 0 32px;
         font-size: 14px;
         line-height: 40px;
+    }
+}
+
+/* PC 端日历被正文浮层遮挡：
+   基座里 #mainContent 是 float:right + margin-left:-25em + width:100%，
+   它的浮层盒子横跨整个 #main（含左侧 230px 侧栏区域），按 CSS 绘制顺序
+   浮层会盖在无定位的 #sideBar 之上，吃掉日历绝大部分区域的指针事件
+   （实测日历区 380 个采样点里 286 个命中 #mainContent，只有 94 个命中日历），
+   导致月份切换 < >、有文章的日期链接都点不动。
+   Silence 的 JS 又给 #sideBar 写了内联 display:block，不能用普通规则覆盖。
+   这里只把侧栏提升为定位元素并给正 z-index，让它绘制在浮层之上；
+   正文 .forFlow 实际从 x415 起、侧栏止于 x401，两者内容并不重叠，
+   所以不会压住文章文字。限定 min-width:991px，移动端侧栏本就 display:none。 */
+@media only screen and (min-width: 991px) {
+    #sideBar {
+        position: relative;
+        z-index: 1;
     }
 }
 ```
