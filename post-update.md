@@ -7,7 +7,7 @@ title: "博客园 Silence 主题美化（当前配置）"
 下面四段代码分别对应博客园后台「设置 → 页面定制 CSS 代码 / 博客侧边栏公告 / 页首 HTML 代码 / 页脚 HTML 代码」四个输入框，整段复制粘贴即可。代码较长，已折叠，点标题展开/收起。
 
 <details>
-<summary>① 页面定制 CSS 代码（index.css，42467 字符）— 点击展开</summary>
+<summary>① 页面定制 CSS 代码（index.css，42690 字符）— 点击展开</summary>
 
 勾选「禁用模板默认 CSS」，把下面整段粘贴到「页面定制 CSS 代码」。
 
@@ -603,6 +603,14 @@ body {
         position: relative;
         z-index: 1;
     }
+}
+
+/* 日历里不属于当月的日期（下月/上月的补足格子，基座带 CalOtherMonthDay 类）
+   之前和本月日期同色，视觉上分不清。用 opacity 压淡：
+   - 相比写死某个灰色，opacity 会随 --text-color 自动适配浅色/深色模式；
+   - 只压淡外观，不影响这些格子的存在感和布局。 */
+#blog-calendar td.CalOtherMonthDay {
+    opacity: .38;
 }
 ```
 

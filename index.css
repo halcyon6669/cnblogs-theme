@@ -590,3 +590,11 @@ body {
         z-index: 1;
     }
 }
+
+/* 日历里不属于当月的日期（下月/上月的补足格子，基座带 CalOtherMonthDay 类）
+   之前和本月日期同色，视觉上分不清。用 opacity 压淡：
+   - 相比写死某个灰色，opacity 会随 --text-color 自动适配浅色/深色模式；
+   - 只压淡外观，不影响这些格子的存在感和布局。 */
+#blog-calendar td.CalOtherMonthDay {
+    opacity: .38;
+}
