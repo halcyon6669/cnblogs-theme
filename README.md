@@ -11,7 +11,7 @@
 | `header.html` | 页首 HTML 代码 |
 | `footer.html` | 页脚 HTML 代码 |
 
-`post-update.md` 是同步发布的[配置说明文章](https://www.cnblogs.com/whalefall541/p/13416785.html)源稿，由 `_build_post.py` 读取上面四个文件生成，把四段代码折叠展示，方便复制。改完任一配置文件后，重跑 `_build_post.py` 再发布文章即可保持一致。
+`post-update.md` 是同步发布的[配置说明文章](https://www.cnblogs.com/whalefall541/p/13416785.html)源稿，把上面四个文件折叠展示，方便复制。改完任一配置文件后，同步更新 `post-update.md` 里的对应代码段再发布，即可保持一致。
 
 `preview.html` / `projects.html` 是本地预览文件，`.custom-only.css` 是从 `index.css` 拆出的纯自定义规则，供参考，不直接部署。
 
@@ -31,6 +31,6 @@
 改动任一配置文件后的同步顺序：
 
 1. 把文件贴到博客园后台对应输入框并保存（后台 CSS 编辑器里可直接回读校验）。
-2. `python _build_post.py` 重新生成 `post-update.md`。
+2. 同步更新 `post-update.md` 里的对应代码段（折叠的 `<details>` 里就是四个文件的原文）。
 3. 用 `cnblogs-publish` 技能发布文章：`python scripts/cnblogs.py update 13416785 post-update.md --publish --no-ai-generated --json`（先设 `$env:PYTHONIOENCODING='utf-8'`，否则 Windows 下中文会报 GBK 编码错误）。
 4. `git add <改动文件> && git commit && git push`（用显式路径，别用 `git add -A`）。
